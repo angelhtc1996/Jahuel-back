@@ -1,0 +1,318 @@
+<html>
+
+<head>
+  <style>
+    body {
+      font-family: sans-serif;
+      font-size: 18px;
+    }
+
+    .logo {
+      width: 100px;
+      height: 100%;
+      position: relative;
+    }
+
+    .center {
+      text-align: center;
+    }
+
+    .right {
+      text-align: left;
+    }
+
+    .border {
+      border: 1px solid;
+    }
+
+    .p-24 {
+      padding: 24px;
+    }
+
+    .p-8 {
+      padding: 8px;
+    }
+
+    .mb-10 {
+      margin-bottom: 10px;
+    }
+
+    .l-50 {
+      left: 45%;
+    }
+
+    .header {
+      width: 100%;
+    }
+
+    .h-50 {
+      height: 50px;
+    }
+
+    .h-70 {
+      height: 100px;
+    }
+
+    .w-50 {
+      width: 50%;
+    }
+
+    .w-80 {
+      width: 80%;
+    }
+
+    .w-100 {
+      width: 100%;
+    }
+
+    .text-align {
+      text-align: center;
+    }
+
+    .bg-jahuel {
+      background-color: rgb(175, 166, 143);
+      color: white;
+    }
+
+    .bg-jahuel-2 {
+      background-color: #f5f5f5;
+      color: rgb(175, 166, 143);
+    }
+
+    .left-10 {
+      left: 10%;
+      position: relative;
+    }
+
+    td {
+      width: 252px;
+      padding: 8px;
+    }
+
+    .table {
+      left: 12%;
+      position: relative;
+    }
+
+    .page-1 {
+      height: 1000px;
+    }
+
+    .page-2 {
+      height: 1000px;
+    }
+
+    .page-3 {
+      height: 1000px;
+    }
+
+    .page-4 {
+      height: 500px;
+    }
+
+    .bold {
+      font-weight: bold;
+    }
+  </style>
+</head>
+
+<body>
+  <div class="bg-jahuel" style="width: 100%;  text-align: center; padding: 10px;">
+    <img src="http://pagos.jahuel.cl/images/logo-white.png" alt="Logo de Jahuel" style="height: 50px;" />
+    <h1 style="margin: 0; font-size: 24px;">Termas de Jahuel</h1>
+  </div>
+  <div class="p-24">
+    <div class="page-1">
+      <div class="center">
+        <div style="display: none;"><img class="logo" src="http://pagos.jahuel.cl/images/logo-white.png" /></div>
+        <h2><strong>Gracias por completar su reserva</strong></h2>
+        <p class="left">Su código de reserva es: <strong>{{session_id}}</strong></p>
+      </div>
+      <div class="left-10 w-80 bg-jahuel mb-10 p-8 text-align">
+        <p>Detalles de su reserva para Termas de Jahuel</p>
+      </div>
+      <div class="left-10 w-80 bg-jahuel-2 p-8 mb-10">
+        <br>
+        <table>
+          <tr>
+            <td>Huéspedes</td>
+            <td> {{guests}}</td>
+          </tr>
+          <tr>
+            <td>Habitaciones</td>
+            <td> {{selectedRoom}}</td>
+          </tr>
+          <tr>
+            <td>Check-in</td>
+            <td> {{check_in}}</td>
+          </tr>
+          <tr>
+            <td>Check-out</td>
+            <td> {{check_out}}</td>
+          </tr>
+          <tr>
+            <td>Programa</td>
+            <td> {{program}}</td>
+          </tr>
+          <tr>
+            <td>Comentario</td>
+            <td> {{comment}}</td>
+          </tr>
+          <tr>
+            <td class="bold"><strong>Total</strong></td>
+            <td> {{total_price}}</td>
+          </tr>
+        </table>
+      </div>
+      <div class="left-10 w-80 bg-jahuel mb-10 p-8 text-align">
+        <p>Configuración de habitaciones</p>
+      </div>
+      <div class="left-10 w-80 bg-jahuel-2 p-8 mb-10">
+        <br>
+        <table>
+          {{room_configuration}}
+        </table>
+      </div>
+    </div>
+    <div class="page-2">
+      <h2 class="text-align mb-10"><strong>Información de contacto</strong></h2>
+      </hr>
+      <p class="table">Contacto: {{name}}</p>
+      <p class="table">Email: {{email}}</p>
+      <p class="table">Teléfono: {{phone}}</p>
+      <br>
+      <table class="table">
+        <tr class="border">
+          <td class="border bg-jahuel-2">
+            <p>Su orden de pago es</p>
+          </td>
+          <td class="border bg-jahuel-2">
+            <p>{{payment_order}}</p>
+          </td>
+        </tr>
+        <tr class="border">
+          <td class="border">
+            <p>Método de pago</p>
+          </td>
+          <td class="border">
+            <p>{{payment_method}}</p>
+          </td>
+        </tr>
+        <tr class="border">
+          <td class="border">
+            <p>Monto</p>
+          </td>
+          <td class="border">
+            <p>${{total_amount}}</p>
+          </td>
+        </tr>
+        <tr class="border">
+          <td class="border">
+            <p>Moneda</p>
+          </td>
+          <td class="border">
+            <p>{{currency}}</p>
+          </td>
+        </tr>
+        <tr class="border">
+          <td class="border">
+            <p>Fecha de transacción</p>
+          </td>
+          <td class="border">
+            <p>{{transaction_date}}</p>
+          </td>
+        </tr>
+        <tr class="border">
+          <td class="border">
+            <p>Código de autorización</p>
+          </td>
+          <td class="border">
+            <p>{{auth_code}}</p>
+          </td>
+        </tr>
+        <tr class="border">
+          <td class="border">
+            <p>Tipo de pago</p>
+          </td>
+          <td class="border">
+            <p>{{payment_type}}</p>
+          </td>
+        </tr>
+        <tr class="border">
+          <td class="border">
+            <p>Cuotas</p>
+          </td>
+          <td class="border">
+            <p>{{credit}}</p>
+          </td>
+        </tr>
+        <tr class="border">
+          <td class="border">
+            <p>Tipo de cuotas</p>
+          </td>
+          <td class="border">
+            <p>{{credit_type}}</p>
+          </td>
+        </tr>
+        <tr class="border">
+          <td class="border">
+            <p>Últimos 4 dígitos de su tarjeta</p>
+          </td>
+          <td class="border">
+            <p>{{last_digits}}</p>
+          </td>
+        </tr>
+        <tr class="border">
+          <td class="border">
+            <p>Nombre del comercio</p>
+          </td>
+          <td class="border">
+            <p>{{commerce_name}}</p>
+          </td>
+        </tr>
+        <tr class="border">
+          <td class="border">
+            <p>URL del comercio</p>
+          </td>
+          <td class="border">
+            <p>{{commerce_url}}</p>
+          </td>
+        </tr>
+        <tr class="border">
+          <td class="border">
+            <p>Nombre del comprador</p>
+          </td>
+          <td class="border">
+            <p>{{buyer_name}}</p>
+          </td>
+        </tr>
+        <tr class="border">
+          <td class="border">
+            <p>Tipo de transacción</p>
+          </td>
+          <td class="border">
+            <p>{{transaction_type}}</p>
+          </td>
+        </tr>
+      </table>
+    </div>
+    <div class="page-3">
+      <h2 class="text-align"><strong>Detalles del programa</strong></h2>
+      <ul>
+        {{program_description}}
+      </ul>
+    </div>
+    <div class="page-4">
+      <h2 class="text-align"><strong>Condiciones generales</strong></h2>
+      <ul>
+        {{general_terms}}
+      </ul>
+      <h2 class="text-align"><strong>Políticas de anulación</strong></h2>
+      <ul>
+        {{cancellation_policies}}
+      </ul>
+    </div>
+  </div>
+</body>
+
+</html>

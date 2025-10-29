@@ -1,0 +1,11 @@
+{
+ "uid": "api-qa",
+ "append": true,
+ "watch": true,
+ "script": "npm",
+ "args": ["run", "dev"],
+ "sourceDir": "/var/www/html/Jahuel-booking-backend/",
+ "logFile": "/var/log/api-qa.log",
+ "outFile": "/var/log/api-qa.out.log",
+ "errFile": "/var/log/api-qa.err.log"
+}

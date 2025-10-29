@@ -1,0 +1,31 @@
+import { Router } from "express";
+import availabilityRoutes from "./availabilities";
+import couponRoutes from "./coupons";
+import paymentRoutes from "./payments";
+import programAvailabilitiesRoutes from "./program-availabilities";
+import programDaysRoutes from "./program-days";
+import programRoomsRoutes from "./program-rooms";
+import programRoutes from "./programs";
+import reports from "./reports";
+import reservationRoutes from "./reservations";
+import roomAvailabilitiesRoutes from "./room-availabilities";
+import roomRoutes from "./rooms";
+import specialDaysRoutes from "./special-days";
+import userRoutes from "./users";
+
+const router = Router();
+
+router.use("/api/rooms", roomRoutes);
+router.use("/api/availabilities", availabilityRoutes);
+router.use("/api/programs", programRoutes);
+router.use("/api/payment", paymentRoutes);
+router.use("/api/room-availabilities", roomAvailabilitiesRoutes);
+router.use("/api/reservations", reservationRoutes);
+router.use("/api/users", userRoutes);
+router.use("/api/program-rooms", programRoomsRoutes);
+router.use("/api/coupons", couponRoutes);
+router.use("/api/program-days", programDaysRoutes);
+router.use("/api/special-days", specialDaysRoutes);
+router.use("/api/program-availabilities", programAvailabilitiesRoutes);
+router.use("/api/report", reports);
+export default router;

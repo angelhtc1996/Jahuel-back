@@ -1,0 +1,1319 @@
+{
+  "swagger": "2.0",
+  "info": {
+    "title": "Documentacion de Api de Jahuel",
+    "version": "1.0.0",
+    "description": "Api para manejo de reservas de jahuel"
+  },
+  "paths": {
+    "/api/users/auth": {
+      "post": {
+        "tags": ["Usuarios"],
+        "summary": "Autenticar usuarios",
+        "parameters": [
+          {
+            "name": "username",
+            "in": "body",
+            "description": "Nombre de usuario",
+            "required": true,
+            "type": "string"
+          },
+          {
+            "name": "password",
+            "in": "body",
+            "description": "Contraseña del usuario",
+            "required": true,
+            "type": "string"
+          }
+        ],
+        "responses": {
+          "200": {
+            "description": "Información del usuario"
+          },
+          "404": {
+            "description": "Usuario no encontrado"
+          }
+        }
+      }
+    },
+    "/api/users/validate": {
+      "post": {
+        "tags": ["Usuarios"],
+        "summary": "Validar token de usuarios",
+        "parameters": [
+          {
+            "name": "token",
+            "in": "header",
+            "description": "Valida token del inicio de sesion",
+            "required": true,
+            "type": "string"
+          }
+        ],
+        "responses": {
+          "200": {
+            "description": "Información del usuario"
+          },
+          "404": {
+            "description": "Usuario no encontrado"
+          }
+        }
+      }
+    },
+    "/api/special-days": {
+      "get": {
+        "tags": ["Special-day"],
+        "summary": "Obtener todos los dias especiales",
+        "parameters": [
+          {
+            "name": "token",
+            "in": "header",
+            "description": "token del inicio de sesion",
+            "required": true,
+            "type": "string"
+          }
+        ],
+        "responses": {
+          "200": {
+            "description": "Información del usuario"
+          },
+          "404": {
+            "description": "Usuario no encontrado"
+          }
+        }
+      }
+    },
+    "/api/special-days/": {
+      "post": {
+        "tags": ["Special-day"],
+        "summary": "Crear dia especial",
+        "parameters": [
+          {
+            "name": "token",
+            "in": "header",
+            "description": "Valida token del inicio de sesion",
+            "required": true,
+            "type": "string"
+          },
+          {
+            "name": "start_date",
+            "in": "body",
+            "description": "Fecha de inicio",
+            "required": true,
+            "type": "string"
+          },
+          {
+            "name": "end_date",
+            "in": "body",
+            "description": "Fecha final",
+            "required": true,
+            "type": "string"
+          },
+          {
+            "name": "description",
+            "in": "body",
+            "description": "Descripcion del dia especial",
+            "required": true,
+            "type": "string"
+          }
+        ],
+        "responses": {
+          "200": {
+            "description": "Información del usuario"
+          },
+          "404": {
+            "description": "Usuario no encontrado"
+          }
+        }
+      }
+    },
+    "/api/special-days/:id": {
+      "delete": {
+        "tags": ["Special-day"],
+        "summary": "Eliminar habitacion por id",
+        "parameters": [
+          {
+            "name": "token",
+            "in": "header",
+            "description": "Valida token del inicio de sesion",
+            "required": true,
+            "type": "string"
+          },
+          {
+            "name": "id",
+            "in": "params",
+            "description": "Id del dia especial",
+            "required": true,
+            "type": "integer"
+          }
+        ],
+        "responses": {
+          "200": {
+            "description": "Información del usuario"
+          },
+          "404": {
+            "description": "Usuario no encontrado"
+          }
+        }
+      }
+    },
+    "/api/special-days/{:id}": {
+      "put": {
+        "tags": ["Special-day"],
+        "summary": "Actualizar dia especial",
+        "parameters": [
+          {
+            "name": "token",
+            "in": "body",
+            "description": "Valida token del inicio de sesion",
+            "required": true,
+            "type": "string"
+          },
+          {
+            "name": "id",
+            "in": "params",
+            "description": "Id del dia especial",
+            "required": true,
+            "type": "integer"
+          }
+        ],
+        "responses": {
+          "200": {
+            "description": "Información del usuario"
+          },
+          "404": {
+            "description": "Usuario no encontrado"
+          }
+        }
+      }
+    },
+    "/api/rooms": {
+      "get": {
+        "tags": ["Rooms"],
+        "summary": "Obtener todas las habitaciones",
+        "parameters": [],
+        "responses": {
+          "200": {
+            "description": "Información del usuario"
+          },
+          "404": {
+            "description": "Usuario no encontrado"
+          }
+        }
+      }
+    },
+    "/api/rooms/:id": {
+      "get": {
+        "tags": ["Rooms"],
+        "summary": "Obtener habitacion por id",
+        "parameters": [
+          {
+            "name": "id",
+            "in": "params",
+            "description": "Obtener id de habitacion",
+            "required": true,
+            "type": "integer"
+          }
+        ],
+        "responses": {
+          "200": {
+            "description": "Información del usuario"
+          },
+          "404": {
+            "description": "Usuario no encontrado"
+          }
+        }
+      }
+    },
+    "/api/availabilities": {
+      "get": {
+        "tags": ["Availabilities"],
+        "summary": "Disponibilidad de programas",
+        "parameters": [],
+        "responses": {
+          "200": {
+            "description": "Información del usuario"
+          },
+          "404": {
+            "description": "Usuario no encontrado"
+          }
+        }
+      }
+    },
+    "/api/programs/": {
+      "get": {
+        "tags": ["Programs"],
+        "summary": "Obtener programa",
+        "parameters": [],
+        "responses": {
+          "200": {
+            "description": "Información del usuario"
+          },
+          "404": {
+            "description": "Usuario no encontrado"
+          }
+        }
+      }
+    },
+    "/api/programs/all": {
+      "get": {
+        "tags": ["Programs"],
+        "summary": "Actualizar dia especial",
+        "parameters": [
+          {
+            "name": "token",
+            "in": "header",
+            "description": "Valida token del inicio de sesion",
+            "required": true,
+            "type": "string"
+          }
+        ],
+        "responses": {
+          "200": {
+            "description": "Información del usuario"
+          },
+          "404": {
+            "description": "Usuario no encontrado"
+          }
+        }
+      }
+    },
+    "/api/programs": {
+      "post": {
+        "tags": ["Programs"],
+        "summary": "Crea programa",
+        "parameters": [
+          {
+            "name": "token",
+            "in": "header",
+            "description": "Valida token del inicio de sesion",
+            "required": true,
+            "type": "string"
+          }
+        ],
+        "responses": {
+          "200": {
+            "description": "Información del usuario"
+          },
+          "404": {
+            "description": "Usuario no encontrado"
+          }
+        }
+      }
+    },
+    "/api/programs/:id": {
+      "put": {
+        "tags": ["Programs"],
+        "summary": "Actualizar dia especial",
+        "parameters": [
+          {
+            "name": "token",
+            "in": "header",
+            "description": "Valida token del inicio de sesion",
+            "required": true,
+            "type": "string"
+          }
+        ],
+        "responses": {
+          "200": {
+            "description": "Información del usuario"
+          },
+          "404": {
+            "description": "Usuario no encontrado"
+          }
+        }
+      }
+    },
+    "/api/payment": {
+      "get": {
+        "tags": ["Payments"],
+        "summary": "Realizar pago",
+        "parameters": [
+          {
+            "name": "token",
+            "in": "query",
+            "description": "Realizar pago en las distintas plataformas de pago",
+            "required": true,
+            "type": "string"
+          }
+        ],
+        "responses": {
+          "200": {
+            "description": "Información del usuario"
+          },
+          "404": {
+            "description": "Usuario no encontrado"
+          }
+        }
+      }
+    },
+    "/api/room-availabilities/": {
+      "get": {
+        "tags": ["room-availabilities"],
+        "summary": "obtener habitaciones disponible",
+        "parameters": [
+          {
+            "name": "token",
+            "in": "query",
+            "description": "Realizar pago en las distintas plataformas de pago",
+            "required": true,
+            "type": "string"
+          },
+          {
+            "name": "month",
+            "in": "query",
+            "description": "Mes",
+            "required": true,
+            "type": "string"
+          },
+          {
+            "name": "year",
+            "in": "query",
+            "description": "Realizar pago en las distintas plataformas de pago",
+            "required": true,
+            "type": "string"
+          }
+        ],
+        "responses": {
+          "200": {
+            "description": "Información del usuario"
+          },
+          "404": {
+            "description": "Usuario no encontrado"
+          }
+        }
+      }
+    },
+    "/api/room-availabilities/:date": {
+      "get": {
+        "tags": ["room-availabilities"],
+        "summary": "Obtener habitaciones disponible por fecha",
+        "parameters": [
+          {
+            "name": "token",
+            "in": "query",
+            "description": "Realizar pago en las distintas plataformas de pago",
+            "required": true,
+            "type": "string"
+          },
+          {
+            "name": "date",
+            "in": "params",
+            "description": "Fecha",
+            "required": true,
+            "type": "string"
+          }
+        ],
+        "responses": {
+          "200": {
+            "description": "Información del usuario"
+          },
+          "404": {
+            "description": "Usuario no encontrado"
+          }
+        }
+      }
+    },
+    "/api/room-availabilities": {
+      "post": {
+        "tags": ["room-availabilities"],
+        "summary": "Crear habitacion disponibles",
+        "parameters": [
+          {
+            "name": "token",
+            "in": "query",
+            "description": "Realizar pago en las distintas plataformas de pago",
+            "required": true,
+            "type": "string"
+          },
+          {
+            "name": "room_id",
+            "in": "body",
+            "description": "Id de la habitacion",
+            "required": true,
+            "type": "number"
+          },
+          {
+            "name": "availability_id",
+            "in": "body",
+            "description": "Id de la disponibilidad",
+            "required": true,
+            "type": "string"
+          },
+          {
+            "name": "availability_rooms",
+            "in": "body",
+            "description": "Habitaciones disponible",
+            "required": true,
+            "type": "number"
+          }
+        ],
+        "responses": {
+          "200": {
+            "description": "Información del usuario"
+          },
+          "404": {
+            "description": "Usuario no encontrado"
+          }
+        }
+      }
+    },
+    "/api/reservations": {
+      "post": {
+        "tags": ["Reservation"],
+        "summary": "Obtener Reservacion",
+        "parameters": [
+          {
+            "name": "token",
+            "in": "query",
+            "description": "Realizar pago en las distintas plataformas de pago",
+            "required": true,
+            "type": "string"
+          },
+          {
+            "name": "status",
+            "in": "query",
+            "description": "Status",
+            "required": true,
+            "type": "string"
+          }
+        ],
+        "responses": {
+          "200": {
+            "description": "Información del usuario"
+          },
+          "404": {
+            "description": "Usuario no encontrado"
+          }
+        }
+      }
+    },
+    "/api/reservations/create": {
+      "post": {
+        "tags": ["Reservation"],
+        "summary": "Crear reservacion",
+        "parameters": [
+          {
+            "name": "name",
+            "in": "body",
+            "description": "Nombre de la reserva",
+            "required": true,
+            "type": "string"
+          },
+          {
+            "name": "phone",
+            "in": "body",
+            "description": "Numero de telefono",
+            "required": true,
+            "type": "string"
+          },
+          {
+            "name": "email",
+            "in": "body",
+            "description": "Correo electronico",
+            "required": true,
+            "type": "string"
+          },
+          {
+            "name": "adults",
+            "in": "body",
+            "description": "Numero de adultos",
+            "required": true,
+            "type": "number"
+          },
+          {
+            "name": "children",
+            "in": "body",
+            "description": "Numero de niños",
+            "required": true,
+            "type": "number"
+          },
+          {
+            "name": "infants",
+            "in": "body",
+            "description": "Numero de infantes",
+            "required": true,
+            "type": "number"
+          },
+          {
+            "name": "room_id",
+            "in": "body",
+            "description": "Id de la habitacion",
+            "required": true,
+            "type": "number"
+          },
+          {
+            "name": "program_id",
+            "in": "body",
+            "description": "Id del programa",
+            "required": true,
+            "type": "number"
+          },
+          {
+            "name": "start_date",
+            "in": "body",
+            "description": "Fecha de inicio",
+            "required": true,
+            "type": "string"
+          },
+          {
+            "name": "end_date",
+            "in": "body",
+            "description": "Fecha final",
+            "required": true,
+            "type": "string"
+          },
+          {
+            "name": "comment",
+            "in": "body",
+            "description": "Comentario",
+            "required": true,
+            "type": "string"
+          },
+          {
+            "name": "room_configuration",
+            "in": "body",
+            "description": "configuracion de la habitacion",
+            "required": true,
+            "type": "string"
+          },
+          {
+            "name": "coupon",
+            "in": "body",
+            "description": "Cupon",
+            "required": true,
+            "type": "string"
+          }
+        ],
+        "responses": {
+          "200": {
+            "description": "Información del usuario"
+          },
+          "404": {
+            "description": "Usuario no encontrado"
+          }
+        }
+      }
+    },
+    "/api/reservations/validate": {
+      "post": {
+        "tags": ["Reservation"],
+        "summary": "Validar reservacion",
+        "parameters": [
+          {
+            "name": "token",
+            "in": "body",
+            "description": "Realizar pago en las distintas plataformas de pago",
+            "required": true,
+            "type": "string"
+          }
+        ],
+        "responses": {
+          "200": {
+            "description": "Información del usuario"
+          },
+          "404": {
+            "description": "Usuario no encontrado"
+          }
+        }
+      }
+    },
+    "/api/program-rooms/program/:programId": {
+      "get": {
+        "tags": ["program-rooms"],
+        "summary": "Programas para habitaciones",
+        "parameters": [
+          {
+            "name": "programId",
+            "in": "params",
+            "description": "Id del programa asociado a la habitacion",
+            "required": true,
+            "type": "string"
+          }
+        ],
+        "responses": {
+          "200": {
+            "description": "Información del usuario"
+          },
+          "404": {
+            "description": "Usuario no encontrado"
+          }
+        }
+      }
+    },
+    "/api/program-rooms": {
+      "post": {
+        "tags": ["program-rooms"],
+        "summary": "Crear programa para habitacion",
+        "parameters": [
+          {
+            "name": "program_id",
+            "in": "body",
+            "description": "Id del programa",
+            "required": true,
+            "type": "number"
+          },
+          {
+            "name": "room_id",
+            "in": "body",
+            "description": "id de la habitacion",
+            "required": true,
+            "type": "number"
+          },
+          {
+            "name": "start_date",
+            "in": "body",
+            "description": "Fecha de inicio",
+            "required": true,
+            "type": "string"
+          },
+          {
+            "name": "end_date",
+            "in": "body",
+            "description": "Fecha final",
+            "required": true,
+            "type": "string"
+          },
+          {
+            "name": "additional_price",
+            "in": "body",
+            "description": "Precion adicional",
+            "required": true,
+            "type": "number"
+          },
+          {
+            "name": "single_price",
+            "in": "body",
+            "description": "Un solo precio",
+            "required": true,
+            "type": "number"
+          },
+          {
+            "name": "double_price",
+            "in": "body",
+            "description": "Precio Doble",
+            "required": true,
+            "type": "number"
+          },
+          {
+            "name": "room",
+            "in": "body",
+            "description": "Modelo de habitacion",
+            "required": true,
+            "type": "string"
+          }
+        ],
+        "responses": {
+          "200": {
+            "description": "Información del usuario"
+          },
+          "404": {
+            "description": "Usuario no encontrado"
+          }
+        }
+      }
+    },
+    "/api/program-rooms/": {
+      "put": {
+        "tags": ["program-rooms"],
+        "summary": "Actualizar Programa de habitacion",
+        "parameters": [
+          {
+            "name": "token",
+            "in": "query",
+            "description": "token del inicio de sesion",
+            "required": true,
+            "type": "string"
+          },
+          {
+            "name": "room_id",
+            "in": "body",
+            "description": "id de la habitacion",
+            "required": true,
+            "type": "number"
+          },
+          {
+            "name": "program_id",
+            "in": "body",
+            "description": "Id del programa",
+            "required": true,
+            "type": "number"
+          },
+          {
+            "name": "start_date",
+            "in": "body",
+            "description": "Fecha de inicio",
+            "required": true,
+            "type": "string"
+          },
+          {
+            "name": "end_date",
+            "in": "body",
+            "description": "Fecha final",
+            "required": true,
+            "type": "string"
+          }
+        ],
+        "responses": {
+          "200": {
+            "description": "Información del usuario"
+          },
+          "404": {
+            "description": "Usuario no encontrado"
+          }
+        }
+      }
+    },
+    "/api/program-rooms/(delete)": {
+      "post": {
+        "tags": ["program-rooms"],
+        "summary": "Eliminar de programa de habitacion",
+        "parameters": [
+          {
+            "name": "token",
+            "in": "query",
+            "description": "token del inicio de sesion",
+            "required": true,
+            "type": "string"
+          },
+          {
+            "name": "room_id",
+            "in": "body",
+            "description": "id de la habitacion",
+            "required": true,
+            "type": "number"
+          },
+          {
+            "name": "program_id",
+            "in": "body",
+            "description": "Id del programa",
+            "required": true,
+            "type": "number"
+          },
+          {
+            "name": "start_date",
+            "in": "body",
+            "description": "Fecha de inicio",
+            "required": true,
+            "type": "string"
+          },
+          {
+            "name": "end_date",
+            "in": "body",
+            "description": "Fecha final",
+            "required": true,
+            "type": "string"
+          }
+        ],
+        "responses": {
+          "200": {
+            "description": "Información del usuario"
+          },
+          "404": {
+            "description": "Usuario no encontrado"
+          }
+        }
+      }
+    },
+    "/api/coupons/:code": {
+      "get": {
+        "tags": ["Coupons"],
+        "summary": "Cupones",
+        "parameters": [
+          {
+            "name": "code",
+            "in": "params",
+            "description": "Codigo del cupon para agregar descuento",
+            "required": true,
+            "type": "string"
+          }
+        ],
+        "responses": {
+          "200": {
+            "description": "Información del usuario"
+          },
+          "404": {
+            "description": "Usuario no encontrado"
+          }
+        }
+      }
+    },
+    "/api/coupons/": {
+      "get": {
+        "tags": ["Coupons"],
+        "summary": "Obtiene Todos los cupones",
+        "parameters": [],
+        "responses": {
+          "200": {
+            "description": "Información del usuario"
+          },
+          "404": {
+            "description": "Usuario no encontrado"
+          }
+        }
+      }
+    },
+    "/api/coupons": {
+      "post": {
+        "tags": ["Coupons"],
+        "summary": "Crear cupones de descuentos",
+        "parameters": [
+          {
+            "name": "token",
+            "in": "header",
+            "description": "token del inicio de sesion",
+            "required": true,
+            "type": "string"
+          },
+          {
+            "name": "code",
+            "in": "body",
+            "description": "Codigo de descuento",
+            "required": true,
+            "type": "string"
+          },
+          {
+            "name": "discount",
+            "in": "body",
+            "description": "Descuento",
+            "required": true,
+            "type": "number"
+          },
+          {
+            "name": "start_date",
+            "in": "body",
+            "description": "Fecha de inicio",
+            "required": true,
+            "type": "string"
+          },
+          {
+            "name": "end_date",
+            "in": "body",
+            "description": "Fecha final",
+            "required": true,
+            "type": "string"
+          },
+          {
+            "name": "program_id",
+            "in": "body",
+            "description": "Id del programa",
+            "required": true,
+            "type": "number"
+          }
+        ],
+        "responses": {
+          "200": {
+            "description": "Información del usuario"
+          },
+          "404": {
+            "description": "Usuario no encontrado"
+          }
+        }
+      }
+    },
+    "/api/coupons/:id": {
+      "put": {
+        "tags": ["Coupons"],
+        "summary": "Actualizar cupon de descuento",
+        "parameters": [
+          {
+            "name": "token",
+            "in": "query",
+            "description": "token del inicio de sesion",
+            "required": true,
+            "type": "string"
+          },
+          {
+            "name": "id",
+            "in": "params",
+            "description": "id del cupon de descuento",
+            "required": true,
+            "type": "number"
+          },
+          {
+            "name": "code",
+            "in": "body",
+            "description": "Codigo de descuento",
+            "required": true,
+            "type": "string"
+          },
+          {
+            "name": "discount",
+            "in": "body",
+            "description": "Descuento",
+            "required": true,
+            "type": "number"
+          },
+          {
+            "name": "start_date",
+            "in": "body",
+            "description": "Fecha de inicio",
+            "required": true,
+            "type": "string"
+          },
+          {
+            "name": "end_date",
+            "in": "body",
+            "description": "Fecha final",
+            "required": true,
+            "type": "string"
+          }
+        ],
+        "responses": {
+          "200": {
+            "description": "Información del usuario"
+          },
+          "404": {
+            "description": "Usuario no encontrado"
+          }
+        }
+      }
+    },
+    "/api/coupons/{:id}": {
+      "post": {
+        "tags": ["Coupons"],
+        "summary": "Eliminar cupones",
+        "parameters": [
+          {
+            "name": "token",
+            "in": "query",
+            "description": "token del inicio de sesion",
+            "required": true,
+            "type": "string"
+          },
+          {
+            "name": "id",
+            "in": "params",
+            "description": "id de la habitacion",
+            "required": true,
+            "type": "number"
+          }
+        ],
+        "responses": {
+          "200": {
+            "description": "Información del usuario"
+          },
+          "404": {
+            "description": "Usuario no encontrado"
+          }
+        }
+      }
+    },
+    "/api/program-days/program/:programId": {
+      "get": {
+        "tags": ["ProgramsDays"],
+        "summary": "Obtiene el programa por ID",
+        "parameters": [
+          {
+            "name": "token",
+            "in": "header",
+            "description": "token del inicio de sesion",
+            "required": true,
+            "type": "string"
+          },
+          {
+            "name": "programId",
+            "in": "params",
+            "description": "Id del programa",
+            "required": true,
+            "type": "number"
+          }
+        ],
+        "responses": {
+          "200": {
+            "description": "Información del usuario"
+          },
+          "404": {
+            "description": "Usuario no encontrado"
+          }
+        }
+      }
+    },
+    "/api/program-days": {
+      "post": {
+        "tags": ["ProgramsDays"],
+        "summary": "Crear programa del dia",
+        "parameters": [
+          {
+            "name": "token",
+            "in": "header",
+            "description": "token del inicio de sesion",
+            "required": true,
+            "type": "string"
+          },
+          {
+            "name": "program_id",
+            "in": "body",
+            "description": "Id del programa",
+            "required": true,
+            "type": "number"
+          },
+          {
+            "name": "day_id",
+            "in": "body",
+            "description": "Id del dia",
+            "required": true,
+            "type": "number"
+          },
+          {
+            "name": "is_checkin_allowed",
+            "in": "body",
+            "description": "Checking de entrada",
+            "required": true,
+            "type": "boolean"
+          },
+          {
+            "name": "is_checkout_allowed",
+            "in": "body",
+            "description": "Checkout de salida",
+            "required": true,
+            "type": "boolean"
+          }
+        ],
+        "responses": {
+          "200": {
+            "description": "Información del usuario"
+          },
+          "404": {
+            "description": "Usuario no encontrado"
+          }
+        }
+      }
+    },
+    "/api/program-days/:id": {
+      "put": {
+        "tags": ["ProgramsDays"],
+        "summary": "Actualizar programa del dia",
+        "parameters": [
+          {
+            "name": "token",
+            "in": "query",
+            "description": "token del inicio de sesion",
+            "required": true,
+            "type": "string"
+          },
+          {
+            "name": "program_id",
+            "in": "body",
+            "description": "Id del programa",
+            "required": true,
+            "type": "number"
+          },
+          {
+            "name": "day_id",
+            "in": "body",
+            "description": "Id del dia",
+            "required": true,
+            "type": "number"
+          },
+          {
+            "name": "is_checkin_allowed",
+            "in": "body",
+            "description": "Checking de entrada",
+            "required": true,
+            "type": "boolean"
+          },
+          {
+            "name": "is_checkout_allowed",
+            "in": "body",
+            "description": "Checkout de salida",
+            "required": true,
+            "type": "boolean"
+          }
+        ],
+        "responses": {
+          "200": {
+            "description": "Información del usuario"
+          },
+          "404": {
+            "description": "Usuario no encontrado"
+          }
+        }
+      }
+    },
+    "/api/program-availabilities/": {
+      "get": {
+        "tags": ["Program-Availabilities"],
+        "summary": "Todos los programas disponibles",
+        "parameters": [
+          {
+            "name": "token",
+            "in": "header",
+            "description": "token del inicio de sesion",
+            "required": true,
+            "type": "string"
+          }
+        ],
+        "responses": {
+          "200": {
+            "description": "Información del usuario"
+          },
+          "404": {
+            "description": "Usuario no encontrado"
+          }
+        }
+      }
+    },
+    "/api/program-availabilities/:id": {
+      "get": {
+        "tags": ["Program-Availabilities"],
+        "summary": "Obtener programa por Id",
+        "parameters": [
+          {
+            "name": "token",
+            "in": "header",
+            "description": "token del inicio de sesion",
+            "required": true,
+            "type": "string"
+          },
+          {
+            "name": "id",
+            "in": "params",
+            "description": "Id del programa disponible",
+            "required": true,
+            "type": "string"
+          }
+        ],
+        "responses": {
+          "200": {
+            "description": "Información del usuario"
+          },
+          "404": {
+            "description": "Usuario no encontrado"
+          }
+        }
+      }
+    },
+    "/api/program-availabilities": {
+      "post": {
+        "tags": ["Program-Availabilities"],
+        "summary": "Crear programas disponibles",
+        "parameters": [
+          {
+            "name": "token",
+            "in": "header",
+            "description": "token del inicio de sesion",
+            "required": true,
+            "type": "string"
+          },
+          {
+            "name": "id",
+            "in": "body",
+            "description": "Id del programa disponible",
+            "required": true,
+            "type": "number"
+          },
+          {
+            "name": "program_id",
+            "in": "body",
+            "description": "Id del programa",
+            "required": true,
+            "type": "number"
+          },
+          {
+            "name": "start_date",
+            "in": "body",
+            "description": "Fecha de inicio",
+            "required": true,
+            "type": "string"
+          },
+          {
+            "name": "end_date",
+            "in": "body",
+            "description": "Fecha final",
+            "required": true,
+            "type": "string"
+          }
+        ],
+        "responses": {
+          "200": {
+            "description": "Información del usuario"
+          },
+          "404": {
+            "description": "Usuario no encontrado"
+          }
+        }
+      }
+    },
+    "/api/program-availabilities/(:id}": {
+      "put": {
+        "tags": ["Program-Availabilities"],
+        "summary": "Actualizar programa disponible",
+        "parameters": [
+          {
+            "name": "token",
+            "in": "query",
+            "description": "token del inicio de sesion",
+            "required": true,
+            "type": "string"
+          },
+          {
+            "name": "id",
+            "in": "params",
+            "description": "id del cupon de descuento",
+            "required": true,
+            "type": "number"
+          },
+          {
+            "name": "program_id",
+            "in": "body",
+            "description": "Id del programa",
+            "required": true,
+            "type": "number"
+          },
+          {
+            "name": "start_date",
+            "in": "body",
+            "description": "Fecha de inicio",
+            "required": true,
+            "type": "string"
+          },
+          {
+            "name": "end_date",
+            "in": "body",
+            "description": "Fecha final",
+            "required": true,
+            "type": "string"
+          }
+        ],
+        "responses": {
+          "200": {
+            "description": "Información del usuario"
+          },
+          "404": {
+            "description": "Usuario no encontrado"
+          }
+        }
+      }
+    },
+    "/api/program-availabilities/{id}": {
+      "delet": {
+        "tags": ["Program-Availabilities"],
+        "summary": "Eliminar programa disponible",
+        "parameters": [
+          {
+            "name": "token",
+            "in": "query",
+            "description": "token del inicio de sesion",
+            "required": true,
+            "type": "string"
+          },
+          {
+            "name": "id",
+            "in": "params",
+            "description": "id de la habitacion",
+            "required": true,
+            "type": "number"
+          }
+        ],
+        "responses": {
+          "200": {
+            "description": "Información del usuario"
+          },
+          "404": {
+            "description": "Usuario no encontrado"
+          }
+        }
+      }
+    }
+  }
+}
